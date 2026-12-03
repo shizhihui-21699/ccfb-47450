@@ -16,3 +16,8 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 运行期数据与编译产物
+/data/
+/keygen
+*.tmp

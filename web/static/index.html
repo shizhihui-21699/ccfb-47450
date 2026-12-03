@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二歧式分类检索表系统</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">❦</span>
+    <div>
+      <h1>二歧式分类检索表系统</h1>
+      <p class="subtitle" id="genusTitle">加载中…</p>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="key">检索表</button>
+    <button class="tab" data-tab="identify">逐步检索</button>
+    <button class="tab" data-tab="data">数据管理</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ========== 检索表页 ========== -->
+  <section id="tab-key" class="tab-panel active">
+    <div class="panel-head">
+      <div class="stats" id="keyStats"></div>
+      <div class="hint">贪心最小化每一步的最大分支规模，使检索表整体尽量浅；最优决策树为 NP-hard，结果为稳定的贪心近似。</div>
+    </div>
+    <div id="keyWarnings" class="warnings"></div>
+    <div id="keyTree" class="key-tree"></div>
+  </section>
+
+  <!-- ========== 逐步检索页 ========== -->
+  <section id="tab-identify" class="tab-panel">
+    <div id="identifyBreadcrumb" class="breadcrumb"></div>
+    <div id="identifyBody"></div>
+    <div class="identify-actions">
+      <button class="btn ghost" id="btnBack" hidden>← 上一步</button>
+      <button class="btn ghost" id="btnRestart">重新开始</button>
+    </div>
+  </section>
+
+  <!-- ========== 数据管理页 ========== -->
+  <section id="tab-data" class="tab-panel">
+    <div class="data-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>形态性状</h2>
+          <button class="btn small" id="btnAddChar">＋ 新增性状</button>
+        </div>
+        <div id="charList"></div>
+      </div>
+      <div class="card wide">
+        <div class="card-head">
+          <h2>物种</h2>
+          <button class="btn small" id="btnAddSpecies">＋ 新增物种</button>
+        </div>
+        <div class="table-wrap">
+          <table id="speciesTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 手工调整弹窗 -->
+<div class="modal-backdrop" id="optionsModal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3>调整本步分区</h3>
+      <button class="icon-btn" data-close="optionsModal">✕</button>
+    </div>
+    <p class="modal-note">选择任一替代分区后，该节点以下的子树将自动重新生成。评分 = 两支物种数的最大值，越小检索路径越浅。</p>
+    <div id="optionsList" class="options-list"></div>
+    <div class="modal-foot">
+      <button class="btn danger ghost" id="btnClearOverride" hidden>恢复自动选择</button>
+      <button class="btn ghost" data-close="optionsModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- 物种编辑弹窗 -->
+<div class="modal-backdrop" id="speciesModal" hidden>
+  <div class="modal wide-modal">
+    <div class="modal-head">
+      <h3 id="speciesModalTitle">新增物种</h3>
+      <button class="icon-btn" data-close="speciesModal">✕</button>
+    </div>
+    <div class="form-row">
+      <label>学名（种加词）<input id="fEpithet" placeholder="如 aurea"></label>
+      <label>中文名<input id="fChinese" placeholder="如 金黄拟金叶树"></label>
+    </div>
+    <p class="modal-note">每个性状可勾选多个状态（多态物种）；全部不选表示该性状数据缺失，检索时会同时进入两支。</p>
+    <div id="fStates" class="state-editor"></div>
+    <div class="modal-foot">
+      <button class="btn primary" id="btnSaveSpecies">保存</button>
+      <button class="btn ghost" data-close="speciesModal">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 性状新增弹窗 -->
+<div class="modal-backdrop" id="charModal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3>新增性状</h3>
+      <button class="icon-btn" data-close="charModal">✕</button>
+    </div>
+    <label class="block-label">性状名称<input id="fCharName" placeholder="如 叶脉类型"></label>
+    <label class="block-label">状态（每行一个，至少两行）
+      <textarea id="fCharStates" rows="5" placeholder="羽状脉&#10;掌状脉&#10;平行脉"></textarea>
+    </label>
+    <div class="modal-foot">
+      <button class="btn primary" id="btnSaveChar">保存</button>
+      <button class="btn ghost" data-close="charModal">取消</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
